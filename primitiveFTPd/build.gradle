@@ -51,6 +51,7 @@ android {
         resources {
             // required due to jars
             excludes += ['META-INF/LICENSE',
+                         'META-INF/LICENSE.md',
                          'META-INF/NOTICE',
                          'META-INF/DEPENDENCIES',
                          'META-INF/BCKEY.SF',

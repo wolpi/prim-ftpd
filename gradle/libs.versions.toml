@@ -1,38 +1,38 @@
 [versions]
 # Android 8.0
 minSdk = "26"
-# Android 16.0
-targetSdk = "36"
-compileSdk = "36"
+# Android 17.0
+targetSdk = "37"
+compileSdk = "37"
 
 # JDK used by Gradle
 java-toolchain = "21"
 
-androidGradlePlugin = "9.0.0"
+androidGradlePlugin = "9.4.1"
 
-androidxAppcompat = "1.7.1"
+androidxAppcompat = "1.8.0"
 androidxCoordinatorlayout = "1.3.0"
 androidxDocumentfile = "1.1.0"
-androidxFragment = "1.8.9"
-androidxLifecycle = "2.10.0"
+androidxFragment = "1.9.1"
+androidxLifecycle = "2.11.1"
 androidxPreference = "1.2.1"
 androidxRecyclerview = "1.4.0"
 
-material = "1.13.0"
+material = "1.14.0"
 desugar = "2.1.5"
 
-bouncycastle = "1.83"
+bouncycastle = "1.87"
 eventbus = "3.3.1"
-httpclient5 = "5.6"
+httpclient5 = "5.6.5"
 junit = "4.13.2"
 libsuperuser = "1.1.1"
 logbackAndroid = "3.0.0"
-slf4jApi = "2.0.17"
+slf4jApi = "2.0.20"
 zxing = "1.9.8"
 
 # Don't upgrade these any higher without migrating away from sshd-core 0.14
 ftpserver = "1.2.1"
-minaCore = "2.2.5"
+minaCore = "2.2.10"
 
 [libraries]
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "androidxAppcompat" }
