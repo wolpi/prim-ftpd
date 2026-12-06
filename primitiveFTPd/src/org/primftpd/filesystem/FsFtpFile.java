@@ -45,11 +45,4 @@ public class FsFtpFile extends FsFile<FtpFile, FsFtpFileSystemView> implements F
 		logger.trace("[{}] getPhysicalFile()", name);
 		return file;
 	}
-
-	@Override
-	public boolean isHidden() {
-		boolean result = file.isHidden();
-		logger.trace("[{}] isHidden() -> {}", name, result);
-		return result;
-	}
 }

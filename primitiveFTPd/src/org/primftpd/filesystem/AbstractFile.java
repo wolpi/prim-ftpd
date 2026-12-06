@@ -111,6 +111,7 @@ public abstract class AbstractFile<TFileSystemView extends AbstractFileSystemVie
 
     public boolean isHidden() {
         //boolean result = name.charAt(0) == '.';
+        // always return false, otherwise they are not shown by FTP, see GH issue #449
         boolean result = false;
         logger.trace("[{}] isHidden() -> {}", name, result);
         return result;
