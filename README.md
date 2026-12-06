@@ -47,13 +47,27 @@ You may help translate this app in [hosted weblate](https://hosted.weblate.org/p
 
 ## App signing key
 
-Pre-built releases published here on GitHub are signed with a key having this fingerprints:
-
+Pre-built releases published here on GitHub, before release 8.3, are signed with a key having this fingerprints:
 ```
 SHA1: 51:C8:76:95:D7:D7:69:FD:65:6E:55:41:79:EE:09:84:CD:DA:83:3D
 SHA256: 71:51:AE:6D:56:F1:56:E6:72:24:E7:CA:3F:9C:00:DA:6F:70:30:B6:6C:C8:44:3F:3B:B4:D3:F8:4E:EB:5C:95
 ```
+Since release 8.3, the app is signed with an additional key having this fingerprints:
+```
+SHA-256: 6F:30:94:D5:3D:D7:01:BB:5E:55:44:26:00:50:54:EF:6A:03:19:FF:02:32:A5:BC:E7:82:B5:3D:CF:10:05:29
+```
+In apksigner these keys are shown with digests:
+```
+old key
+-------
+public key SHA-256 digest: 3233dbf3ad3a87a4c344ed611fc96008520d8f35890b5ca88165fcdc20e4e311
+certificate SHA-256 digest: 7151ae6d56f156e67224e7ca3f9c00da6f7030b66cc8443f3bb4d3f84eeb5c95
 
+new key
+-------
+public key SHA-256 digest: c486086b8c7d0aaa78d0e58303ed6153023937882c5fb445aea8b8010c9d1ebf
+certificate SHA-256 digest: 6f3094d53dd701bb5e554426005054ef6a0319ff0232a5bce782b53dcf100529
+```
 
 ## SFTP vs SCP
 

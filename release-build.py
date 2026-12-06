@@ -174,7 +174,7 @@ def runBuild(bundle = False):
         "-Pandroid.injected.signing.store.file=" + keystorePath,
         "-Pandroid.injected.signing.key.alias=" + keyAlias,
         "-Pandroid.injected.signing.store.password=" + storePassword,
-        "-Pandroid.injected.signing.key.password=" + keyPassword
+        "-Pandroid.injected.signing.key.password=" + storePassword
     ], stdout=subprocess.PIPE, check=True)
     if bundle:
         print("signing bundle")
@@ -187,7 +187,24 @@ def runBuild(bundle = False):
             "-storepass",
             storePassword
         ], stdout=subprocess.PIPE, check=True)
-
+    else:
+        print("signing apk (again, with 2nd key)")
+        subprocess.run([
+            os.environ['ANDROID_TOOLS_DIR'] + "/apksigner",
+            "sign",
+            "--ks",
+            keystorePath,
+            "--ks-pass",
+            "pass:" + storePassword,
+            "--next-signer",
+            "--ks",
+            keystorePath2,
+            "--ks-pass",
+            "pass:" + storePassword2,
+            "--lineage",
+            keyLineagePath,
+            buildApkPath
+        ], stdout=subprocess.PIPE, check=True)
 
 def commit(msg, path):
     print("commiting, \"" + msg + "\"")
@@ -276,6 +293,8 @@ keystorePath = ""
 releasesPath = ""
 try:
     keystorePath = os.environ['PFTPD_KEYSTORE']
+    keystorePath2 = os.environ['PFTPD_KEYSTORE2']
+    keyLineagePath = os.environ['PFTPD_KEY_LINEAGE']
     releasesPath = os.environ['PFTPD_RELEASES']
 except:
     dummy=True
@@ -286,8 +305,8 @@ if len(keystorePath) < 1:
 
 fullBuild = len(sys.argv) > 1 and sys.argv[1] == '--full'
 
-storePassword = getpass("store password: ")
-keyPassword = getpass("key password: ")
+storePassword = getpass("password key store 1: ")
+storePassword2 = getpass("password key store 2: ")
 
 # figure out version
 pathBuildFile = "primitiveFTPd/build.gradle"
