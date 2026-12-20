@@ -353,16 +353,16 @@ public abstract class RootFile<TMina, TFileSystemView extends RootFileSystemView
     protected static String escapePath(String path) {
         if (path != null) {
             StringBuilder sb = new StringBuilder();
-            sb.append("'");
+            sb.append("\"");
             for (int i=0; i<path.length(); i++) {
                 char c = path.charAt(i);
-                if (c == '\'') {
-                    sb.append("'\\''"); // bash escaping is awesome
+                if (c == '\"') {
+                    sb.append("\\\"");
                 } else {
                     sb.append(c);
                 }
             }
-            sb.append("'");
+            sb.append("\"");
             path = sb.toString();
         }
         return path;
