@@ -50,8 +50,8 @@
     <string name="prefSummaryPort">FTP server port</string>
     <string name="prefTitlePortSecure">Secure Port</string>
     <string name="prefSummaryPortSecure">FTP server port (encrypted)</string>
-    <string name="prefBindIp">IP to bind to</string>
-    <string name="prefSummaryBindIp">If you want servers to listen on one interface only.</string>
+    <string name="prefBindIpV2">IP (or interface) to bind to</string>
+    <string name="prefSummaryBindIpV2">If you want servers to listen on specific IPs only. If you provide an interface name, servers will bind to all IPs of that interface (e.g. v4 and v6).</string>
     <string name="prefChooseBindIp">Choose IP to bind to in main UI</string>
     <string name="prefSummaryChooseBindIp">Shows radio buttons in main UI to choose IP to bind to on server start. Has higher precedence than above bind IP preference. Does not take effect if server is started by some other mechanism.</string>
     <string name="prefTitleStartDir">Server Start Directory</string>

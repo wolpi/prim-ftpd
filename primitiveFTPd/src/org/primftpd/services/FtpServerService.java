@@ -81,7 +81,9 @@ public class FtpServerService extends AbstractServerService
 		listenerFactory.setPort(prefsBean.getPort());
 		String bindIp = getBindIp();
 		if (bindIp != null) {
-			listenerFactory.setServerAddress(bindIp);
+			for (String ip : resovleInterface(bindIp)) {
+				listenerFactory.setServerAddress(ip);
+			}
 		}
 
 		DataConnectionConfigurationFactory dataConConfigFactory = new DataConnectionConfigurationFactory();

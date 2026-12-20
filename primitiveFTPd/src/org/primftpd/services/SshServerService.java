@@ -126,7 +126,8 @@ public class SshServerService extends AbstractServerService
 		sshServer.setPort(prefsBean.getSecurePort());
 		String bindIp = getBindIp();
 		if (bindIp != null) {
-			sshServer.setHost(bindIp);
+			List<String> ipList = resovleInterface(bindIp);
+			sshServer.setHost(String.join(",", ipList));
 		}
 
 		// causes exception when not set

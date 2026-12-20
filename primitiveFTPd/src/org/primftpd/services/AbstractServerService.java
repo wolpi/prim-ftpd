@@ -33,7 +33,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
+import java.net.InetAddress;
+import java.net.NetworkInterface;
+import java.util.Collections;
 import java.util.Date;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import eu.chainfire.libsuperuser.Shell;
 
@@ -307,5 +312,26 @@ public abstract class AbstractServerService
 				}
 			}
 		}
+	}
+
+	protected List<String> resovleInterface(String name) {
+		if (name == null) {
+			return null;
+		}
+		try {
+			List<NetworkInterface> networkInterfaces = Collections.list(NetworkInterface.getNetworkInterfaces());
+			for (NetworkInterface iface : networkInterfaces) {
+				if (name.equals(iface.getName())) {
+					List<String> ips = Collections.list(iface.getInetAddresses()).stream()
+							.map(InetAddress::getHostAddress)
+							.collect(Collectors.toList());
+					logger.info("using ips {} for interface {}", ips, name);
+					return ips;
+				}
+			}
+		} catch (Exception e) {
+			logger.error("could not resolve interface: {}", name, e);
+		}
+		return Collections.singletonList(name);
 	}
 }
