@@ -16,7 +16,7 @@ android {
     defaultConfig {
         applicationId = "org.primftpd"
         versionCode = 72
-        versionName = "8.3-SNAPSHOT"
+        versionName = "8.3"
 
         minSdk = libs.versions.minSdk.get().toInteger()
         targetSdk = libs.versions.targetSdk.get().toInteger()
