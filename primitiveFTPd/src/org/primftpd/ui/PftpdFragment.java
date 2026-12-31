@@ -605,6 +605,7 @@ public class PftpdFragment extends Fragment implements RecreateLogger, RadioGrou
         displayFullStorageAccess();
         displayMediaLocationAccess();
         displayNotificationPermission();
+        displayLocalNetworkAccess();
     }
 
     private final ActivityResultLauncher<String[]> permissionRequestLauncher = registerForActivityResult(
@@ -663,6 +664,16 @@ public class PftpdFragment extends Fragment implements RecreateLogger, RadioGrou
                     R.string.hasNotificationPermission,
                     Manifest.permission.POST_NOTIFICATIONS,
                     true);
+        }
+    }
+
+    private void displayLocalNetworkAccess() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN) {
+            displayPermission(
+                    R.id.hasLocalNetworkAccessTextView,
+                    R.string.hasLocalNetworkAccess,
+                    Manifest.permission.ACCESS_LOCAL_NETWORK,
+                    false);
         }
     }
 
