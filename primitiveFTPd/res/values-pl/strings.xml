@@ -164,4 +164,5 @@
     <string name="prefSummaryEnableTaskerV2">Umożliwia zdalne sterowanie uruchamianiem/zatrzymywaniem serwerów przez Taskera. Uwaga: może to stanowić zagrożenie bezpieczeństwa. Więcej informacji można znaleźć na stronie https://github.com/wolpi/prim-ftpd/security/advisories/GHSA-j72x-x52h-247j</string>
     <string name="prefBindIpV2">Adres IP (lub interfejs) do powiązania</string>
     <string name="prefSummaryBindIpV2">Jeśli chcesz, aby serwery nasłuchiwały tylko na określonych adresach IP – w przypadku podania nazwy interfejsu serwery zostaną powiązane ze wszystkimi adresami IP przypisanymi do tego interfejsu (np. v4 oraz v6).</string>
+    <string name="hasLocalNetworkAccess">Ma uprawnienia do sieci lokalnej (urządzenia w pobliżu): %1$b</string>
 </resources>
